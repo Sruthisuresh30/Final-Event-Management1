@@ -1,0 +1,86 @@
+/* Sticky Navbar Animation */
+#mainNav {
+    transition: all 0.4s ease;
+}
+
+#mainNav.scrolled {
+    background-color: #ffdf5f !important;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Mobile Menu Animation */
+.navbar-collapse {
+    transition: all 0.4s ease;
+}
+
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: #ffcd39;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+}
+.carousel-item img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    filter: brightness(65%);
+}
+/* ====== CARD FADE-UP ON LOAD ====== */
+.event-card {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 0.8s ease-out forwards;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ====== HOVER EFFECT ====== */
+.event-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+}
+
+/* ====== IMAGE FIX — SAME SIZE FOR ALL ====== */
+.event-card img {
+    width: 100%;
+    height: 230px;          /* <— equal height for all images */
+    object-fit: cover;      /* crop without stretching */
+    transition: transform 0.6s ease;
+}
+
+/* Zoom image on hover */
+.event-card:hover img {
+    transform: scale(1.1);
+}
+
+/* ====== CARD BODY FLEX FIX — ALL DIVS SAME HEIGHT ====== */
+.event-card .card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-card .btn {
+    margin-top: auto;       /* pushes button to bottom */
+}
+
+/* ====== MOBILE RESPONSIVE FIX ====== */
+@media (max-width: 576px) {
+    .event-card img {
+        height: 200px;      /* Slightly shorter on mobile */
+    }
+}

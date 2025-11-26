@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block title %}Booking - {{ block.super }}{% endblock %}
+
+{% block content %}
+<!-- Container with background -->
+<section class="booking-section" style="
+    background: url('{% static 'image/bg2.png' %}') center/cover no-repeat;
+    background-attachment: fixed;
+    padding: 80px 0;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+">
+
+    <!-- Transparent Overlay -->
+    <div style="
+        position: absolute;
+        inset: 0;
+        background-color: rgba(255,255,255,0.6);
+        backdrop-filter: blur(4px);
+        z-index: 1;
+    "></div>
+
+    <!-- Content -->
+    <div class="container" style="position: relative; z-index:2; max-width:600px;">
+
+        <h1 class="text-center mb-5 fw-bold" style="
+            color:#ff4b2b;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+            letter-spacing:1px;
+        ">
+            Book Your Event
+        </h1>
+
+        <div class="frm p-4 rounded-4 shadow-lg" style="
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        ">
+
+            <form action="" method="POST">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-gradient px-5 py-2 fw-bold">
+                        Submit
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- Inline CSS -->
+<style>
+/* Button gradient */
+.btn-gradient {
+    background: linear-gradient(90deg, #ff8c00, #ff4b2b);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+.btn-gradient:hover {
+    background: linear-gradient(90deg, #ff4b2b, #ff8c00);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Form hover effect */
+.frm:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .booking-section {
+        padding: 50px 20px;
+    }
+    .frm {
+        padding: 20px;
+    }
+}
+</style>
+{% endblock %}

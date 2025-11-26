@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5 mt-5">
+
+<header class="text-center mb-5 pt-3">
+    <h1 class="display-3 fw-bold" style="color: #ff4b2b; font-family: 'Dancing Script', cursive;" data-aos="fade-down">
+        Our Event Gallery
+    </h1>
+    <p class="lead text-muted" data-aos="fade-up" data-aos-delay="150">
+        A showcase of our best moments, creative setups, and successful events.
+    </p>
+    <p class="lead text-muted" data-aos="fade-up" data-aos-delay="150">
+        A collection of our finest event moments.
+    </p>
+</header>
+
+<!-- FIRST GALLERY (SMALL GRID) -->
+<div class="modern-gallery" data-aos="fade-up">
+
+    <div class="gallery-card">
+        <img src="{% static 'images/e5.jpg' %}" alt="">
+    </div>
+
+    <div class="gallery-card">
+        <img src="{% static 'images/1crl.jpg' %}" alt="">
+    </div>
+
+    <div class="gallery-card">
+        <img src="{% static 'images/2crl.jpg' %}" alt="">
+    </div>
+
+    <div class="gallery-card">
+        <img src="{% static 'images/3crl.jpg' %}" alt="">
+    </div>
+
+    <div class="gallery-card">
+        <img src="{% static 'images/7crsl.jpg' %}" alt="">
+    </div>
+
+    <div class="gallery-card">
+        <img src="{% static 'images/birth.jpg' %}" alt="">
+    </div>
+
+</div>
+
+
+<!-- SECOND GALLERY (WIDE MODERN MASONRY STYLE) -->
+<h2 class="text-center mt-5 mb-4" style="font-family:'Poppins',sans-serif; color:#ff4b2b;">
+    More Event Highlights
+</h2>
+
+<div class="masonry-gallery" data-aos="fade-up" data-aos-delay="200">
+
+    <div class="masonry-item tall">
+        <img src="{% static 'images/crl3.jpg' %}" alt="">
+    </div>
+
+    <div class="masonry-item wide">
+        <img src="{% static 'images/bir1.jpeg' %}" alt="">
+    </div>
+
+    <div class="masonry-item">
+        <img src="{% static 'images/crl2.jpeg' %}" alt="">
+    </div>
+
+    <div class="masonry-item tall">
+        <img src="{% static 'images/et1.jpg' %}" alt="">
+    </div>
+
+    <div class="masonry-item">
+        <img src="{% static 'images/et2.jpg' %}" alt="">
+    </div>
+    
+    <div class="masonry-item tall">
+        <img src="{% static 'images/et3.jpg' %}" alt="">
+    </div>
+</div>
+
+
+<div class="text-center mt-4">
+    <p class="small">Ready to make your event a masterpiece?</p>
+    <a href="{% url 'booking' %}" class="btn btn-sm fw-bold" 
+       style="background-color: #ff4b2b; color: white; border-radius: 40px; padding: .4rem 1rem;">
+        Book a Consultation
+    </a>
+</div>
+<!-- ======= PHOTO COLLAGE GALLERY (Style 3) ======= -->
+<div class="collage-section py-5 mt-5">
+    <h2 class="text-center fw-bold mb-4" 
+        style="font-family: 'Dancing Script', cursive; color:#ff4b2b;">
+        Event Highlights Collage
+    </h2>
+
+    <div class="photo-collage">
+
+        <div class="collage-item big">
+            <img src="{% static 'images/bb6.jpg' %}" alt="">
+        </div>
+
+        <div class="collage-item small top-left">
+            <img src="{% static 'images/bb1.jpeg' %}" alt="">
+        </div>
+
+        <div class="collage-item small top-right">
+            <img src="{% static 'images/bb2.jpeg' %}" alt="">
+        </div>
+
+        <div class="collage-item small bottom-left">
+            <img src="{% static 'images/bb4.jpeg' %}" alt="">
+        </div>
+
+        <div class="collage-item small bottom-right">
+            <img src="{% static 'images/bb3.jpeg' %}" alt="">
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+
+</div>
+
+<style>
+/* Background */
+/* LUXURY GOLD TEXTURE BACKGROUND (STYLE 3) */
+
+
+/* ===== FIRST GALLERY (GRID) ===== */
+.modern-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: .8rem;
+}
+
+.gallery-card {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+    transition: .3s ease;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    transition: .4s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.06);
+}
+
+.gallery-card:hover {
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+    transform: translateY(-4px);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .gallery-card img {
+        height: 130px;
+    }
+}
+
+/* ===== SECOND GALLERY (MODERN MASONRY) ===== */
+.masonry-gallery {
+    column-count: 3;
+    column-gap: 1rem;
+}
+
+.masonry-item {
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 14px;
+    display: inline-block;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    transition: .3s;
+}
+
+.masonry-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: .4s ease;
+}
+
+.masonry-item:hover img {
+    transform: scale(1.07);
+}
+
+/* Special sizes */
+.masonry-item.tall img {
+    height: 340px;
+    object-fit: cover;
+}
+
+.masonry-item.wide img {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .masonry-gallery {
+        column-count: 1;
+    }
+
+    .masonry-item.tall img,
+    .masonry-item.wide img {
+        height: 200px;
+    }
+}
+/* ===== PHOTO COLLAGE STYLE (Fixed) ===== */
+.collage-section {
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.photo-collage {
+    position: relative;
+    width: 100%;
+    height: 420px;
+}
+
+.collage-item {
+    position: absolute;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: .35s ease;
+}
+
+.collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BIG CENTER IMAGE */
+.collage-item.big {
+    width: 48%;
+    height: 68%;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Small top-left */
+.collage-item.small.top-left {
+    width: 22%;
+    height: 28%;
+    top: 10%;
+    left: 8%;
+}
+
+/* Small top-right */
+.collage-item.small.top-right {
+    width: 22%;
+    height: 28%;
+    top: 10%;
+    right: 8%;
+}
+
+/* Small bottom-left */
+.collage-item.small.bottom-left {
+    width: 22%;
+    height: 28%;
+    bottom: 10%;
+    left: 8%;
+}
+
+/* Small bottom-right */
+.collage-item.small.bottom-right {
+    width: 22%;
+    height: 28%;
+    bottom: 10%;
+    right: 8%;
+}
+
+/* Hover effect */
+.collage-item:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .photo-collage {
+        height: 260px;
+    }
+
+    .collage-item.big {
+        width: 55%;
+        height: 55%;
+    }
+
+    .collage-item.small {
+        width: 28%;
+        height: 25%;
+    }
+}
+
+</style>
+
+{% endblock %}

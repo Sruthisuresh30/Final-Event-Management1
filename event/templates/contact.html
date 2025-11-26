@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - {{ block.super }}{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ---------------------------
+   CONTACT PAGE GLOBAL STYLES
+---------------------------- */
+
+/* Gradient Button */
+.btn-gradient {
+    background: linear-gradient(90deg, #ff8c00, #ff4b2b);
+    color: #fff;
+    border-radius: 50px;
+    padding: 10px 0;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.btn-gradient:hover {
+    background: linear-gradient(90deg, #ff4b2b, #ff8c00);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Inputs */
+.contact-input {
+    border-radius: 15px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: rgba(255,255,255,0.8);
+    padding: 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.contact-input:focus {
+    outline: none;
+    border: 2px solid #0d6efd;
+    box-shadow: 0 0 8px rgba(13,110,253,0.4);
+    background: rgba(255,255,255,0.95);
+}
+
+/* Social hover */
+.text-facebook:hover { color: #0d6efd !important; }
+.text-instagram:hover { color: #c32aa3 !important; }
+.text-twitter:hover { color: #1da1f2 !important; }
+
+/* Animations */
+@keyframes fadeIn {0%{opacity:0;}100%{opacity:1;}}
+
+@keyframes fadeInUp {
+0%{transform:translateY(30px);opacity:0;}
+100%{transform:translateY(0);opacity:1;}
+}
+
+@keyframes fadeInRight {
+0%{transform:translateX(30px);opacity:0;}
+100%{transform:translateX(0);opacity:1;}
+}
+
+@keyframes slideDown {
+0%{transform:translateY(-50px);opacity:0;}
+100%{transform:translateY(0);opacity:1;}
+}
+
+/* Floating Circles */
+@keyframes floatCircle1 {0%{transform:translateY(0);}50%{transform:translateY(30px);}100%{transform:translateY(0);} }
+@keyframes floatCircle2 {0%{transform:translateY(0);}50%{transform:translateY(50px);}100%{transform:translateY(0);} }
+@keyframes floatCircle3 {0%{transform:translateY(0);}50%{transform:translateY(40px);}100%{transform:translateY(0);} }
+
+/* Particle dots */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(13,110,253,0.15);
+    animation: particleMove linear infinite;
+    z-index: 0;
+}
+
+/* Particle animation */
+@keyframes particleMove {
+    0% { transform: translate(0,0); opacity: 0.2; }
+    50% { transform: translate(var(--xMove), var(--yMove)); opacity: 0.6; }
+    100% { transform: translate(0,0); opacity: 0.2; }
+}
+
+</style>
+
+
+<section class="contact-section position-relative py-5" style="font-family:'Poppins', sans-serif; overflow:hidden;">
+
+    <!-- Background for particles -->
+    <div id="particles-background" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0;"></div>
+
+    <!-- Floating circles -->
+    <div style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:0;">
+        <div style="position:absolute; width:60px; height:60px; background:rgba(13,110,253,0.15); border-radius:50%; top:10%; left:5%; animation: floatCircle1 15s linear infinite;"></div>
+        <div style="position:absolute; width:80px; height:80px; background:rgba(220,53,69,0.12); border-radius:50%; top:35%; left:85%; animation: floatCircle2 20s linear infinite;"></div>
+        <div style="position:absolute; width:50px; height:50px; background:rgba(255,193,7,0.15); border-radius:50%; top:60%; left:50%; animation: floatCircle3 18s linear infinite;"></div>
+    </div>
+
+    <div class="container position-relative" style="z-index:1; max-width:1100px;">
+
+        <!-- Heading -->
+         <br>
+        <div class="text-center mb-5">
+            <h1 class="fw-bold mb-3" style="color:#0d6efd; letter-spacing:1px; font-size:2.5rem; animation: slideDown 1s ease;">
+                Get in Touch
+            </h1>
+            <p class="lead text-muted" style="animation: fadeIn 1.5s ease;">
+                We’d love to hear from you! Send your message and we’ll get back to you promptly.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Contact Form -->
+            <div class="col-lg-6">
+                <div class="p-4 rounded-4 shadow-lg"
+                     style="background: rgba(255,255,255,0.75); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); animation: fadeInUp 1.2s ease;">
+                    
+                    <h2 class="h4 mb-4 text-primary fw-bold">Send Us a Message</h2>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3 form-floating">
+                            <input type="text" class="form-control contact-input" id="id_name" placeholder="John Doe" required>
+                            <label for="id_name">Your Name</label>
+                        </div>
+
+                        <div class="mb-3 form-floating">
+                            <input type="email" class="form-control contact-input" id="id_email" placeholder="name@example.com" required>
+                            <label for="id_email">Email Address</label>
+                        </div>
+
+                        <div class="mb-3 form-floating">
+                            <textarea class="form-control contact-input" id="id_message" rows="4" placeholder="Your Message" required></textarea>
+                            <label for="id_message">Message</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-gradient w-100 fw-bold mt-2">Submit Inquiry</button>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="col-lg-6">
+                <div class="p-4 rounded-4 shadow-lg"
+                     style="background: rgba(248,249,250,0.85); backdrop-filter: blur(6px); border: 1px solid rgba(0,0,0,0.05); animation: fadeInRight 1.2s ease;">
+
+                    <h2 class="h4 mb-4 text-primary fw-bold">Our Details</h2>
+
+                    <ul class="list-unstyled mb-4" style="line-height:1.8;">
+                        <li class="mb-3"><strong>Email:</strong> <a href="mailto:info@example.com" class="text-primary">info@example.com</a></li>
+                        <li class="mb-3"><strong>Phone:</strong> <a href="tel:+1234567890" class="text-primary">+1 (234) 567-890</a></li>
+                        <li class="mb-3"><strong>Address:</strong><br>123 Event Lane,<br>Suite 100,<br>City, State, 12345</li>
+                        <li class="mb-3"><strong>Office Hours:</strong><br>Mon - Fri: 9:00 AM - 5:00 PM (EST)</li>
+                    </ul>
+
+                    <h5 class="fw-bold mb-3">Follow Us</h5>
+                    <div style="font-size:1.5rem;">
+                        <a href="#" class="me-3 text-facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="me-3 text-instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-twitter"><i class="bi bi-twitter"></i></a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+/* GENERATE PARTICLES */
+const particleCount = 30;
+const container = document.getElementById('particles-background');
+
+for (let i = 0; i < particleCount; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    const size = Math.random() * 6 + 3;
+    p.style.width = `${size}px`;
+    p.style.height = `${size}px`;
+    p.style.top = `${Math.random() * 100}%`;
+    p.style.left = `${Math.random() * 100}%`;
+    p.style.background = `rgba(13,110,253,${Math.random() * 0.3 + 0.1})`;
+
+    const duration = Math.random() * 20 + 10;
+    const xMove = Math.random() * 100 - 50;
+    const yMove = Math.random() * 100 - 50;
+    p.style.animation = `particleMove ${duration}s linear infinite`;
+    p.style.setProperty('--xMove', xMove + 'px');
+    p.style.setProperty('--yMove', yMove + 'px');
+
+    container.appendChild(p);
+}
+</script>
+
+{% endblock %}

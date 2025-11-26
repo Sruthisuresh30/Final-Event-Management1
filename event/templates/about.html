@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us - Your Project Name{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ============================= */
+/* === Inline About Page CSS === */
+/* ============================= */
+.about-section {
+  background: linear-gradient(to bottom, #ffffff, #f3f8ff);
+  animation: fadeIn 0.6s ease forwards;
+  padding: 60px 0;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s ease forwards;
+}
+.fade-in-delay {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s ease forwards 0.5s;
+}
+.fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: fadeSlideLeft 1.2s ease forwards;
+}
+.fade-right {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: fadeSlideRight 1.2s ease forwards;
+}
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1.2s ease forwards;
+}
+.fade-up-delay {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1.2s ease forwards 0.4s;
+}
+.fade-up-late {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1.2s ease forwards 0.8s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeSlideLeft {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeSlideRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+@media (max-width: 768px) {
+  .about-section h1 { font-size: 2rem; }
+  .about-section h2 { font-size: 1.4rem; }
+}
+</style>
+
+<!-- ===================== -->
+<!-- About Section -->
+<!-- ===================== -->
+<section class="about-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="display-5 fw-bold fade-in">About Our Project</h1>
+      <p class="lead text-muted fade-in-delay">
+        We are passionate about delivering exceptional digital solutions that
+        make life easier and experiences unforgettable.
+      </p>
+    </div>
+
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 fade-left">
+        <img src="{% static 'images/team1.png' %}" alt="Our Team" class="img-fluid rounded-4 shadow-lg">
+
+      </div>
+      <div class="col-lg-6 fade-right">
+        <h2 class="fw-bold text-primary mb-3">Our Mission</h2>
+        <p>
+          Our mission is to empower people through innovation. Whether it’s
+          <strong>simplifying event booking</strong> or <strong>creating seamless digital experiences</strong>,
+          we believe in solutions that inspire confidence and trust.
+        </p>
+        <h2 class="fw-bold text-primary mt-4 mb-3">Our Team</h2>
+        <p>
+          A diverse group of passionate developers, designers, and dreamers —
+          united by creativity and dedication. Together, we turn ideas into impactful realities.
+        </p>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary fade-in">Why Choose Us?</h2>
+      <p class="text-muted fade-in-delay">
+        We’re not just another platform — we’re your trusted partner for success.
+      </p>
+    </div>
+
+    <!-- Features Row -->
+    <div class="row text-center g-4">
+      <div class="col-md-4 fade-up">
+        <div class="card border-0 shadow-sm py-4 px-3 h-100 hover-card">
+          <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+          <h5 class="fw-bold">Reliability</h5>
+          <p class="text-muted">We deliver stable and consistent performance you can count on.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 fade-up-delay">
+        <div class="card border-0 shadow-sm py-4 px-3 h-100 hover-card">
+          <i class="fas fa-lightbulb fa-3x text-primary mb-3"></i>
+          <h5 class="fw-bold">Innovation</h5>
+          <p class="text-muted">We explore modern tech and creative ideas to stay ahead of the curve.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 fade-up-late">
+        <div class="card border-0 shadow-sm py-4 px-3 h-100 hover-card">
+          <i class="fas fa-user-friends fa-3x text-primary mb-3"></i>
+          <h5 class="fw-bold">User Focus</h5>
+          <p class="text-muted">Our approach revolves around crafting delightful user experiences.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

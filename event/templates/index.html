@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid p-0 m-0">
+    <div id="eventCarousel" class="carousel slide" data-bs-ride="carousel">
+
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#eventCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#eventCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#eventCarousel" data-bs-slide-to="2"></button>
+      </div>
+
+      <div class="carousel-inner">
+
+        <div class="carousel-item active event-slide">
+          <img src="{% static 'images/c2.jpeg' %}" class="d-block w-100" alt="Corporate Leadership Summit">
+
+          <div class="carousel-caption text-start">
+            <h2 class="event-title">Corporate Leadership Summit 2025</h2>
+            <p class="event-details">📅 March 18, 2025 • 📍 Hyatt Convention Center</p>
+            <a href="{% url 'booking' %}" class="btn gradient-btn btn-lg">Book Now</a>
+          </div>
+        </div>
+
+        <div class="carousel-item event-slide">
+          <img src="{% static 'images/crsl3.webp' %}" class="d-block w-100" alt="Music & Cultural Fest">
+
+          <div class="carousel-caption text-start">
+            <h2 class="event-title">Music & Cultural Fest</h2>
+            <p class="event-details">📅 April 10–12, 2025 • 📍 City Arena Grounds</p>
+            <a href="{% url 'events' %}" class="btn gradient-btn btn-lg">See Event List</a>
+          </div>
+        </div>
+
+        <div class="carousel-item event-slide">
+          <img src="{% static 'images/crsl2.webp' %}" class="d-block w-100" alt="Luxury Wedding Expo">
+
+          <div class="carousel-caption text-start">
+            <h2 class="event-title">Luxury Wedding Expo</h2>
+            <p class="event-details">📅 May 8, 2025 • 📍 Royal Palace Banquets</p>
+            <a href="{% url 'contact' %}" class="btn gradient-btn btn-lg">Contact Us</a>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#eventCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+
+      <button class="carousel-control-next" type="button" data-bs-target="#eventCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+
+    </div>
+</div>
+
+<div class="container feature-cards py-5">
+    <h2 class="text-center mb-5 display-4 fw-bold animated-heading-blue">
+        Our Services & Information
+    </h2>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card h-100 text-center border-0 feature-card-blue delay-1">
+                <div class="card-body d-flex flex-column align-items-center">
+                    <div class="icon-wrapper-blue mb-3">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">View Our Events</h5>
+                    <p class="card-text text-muted">Explore our event range — from grand conferences to cozy private functions.</p>
+                    <a href="{% url 'events' %}" class="btn gradient-btn-blue mt-auto">
+                        See All Services
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card h-100 text-center border-0 feature-card-blue delay-2">
+                <div class="card-body d-flex flex-column align-items-center">
+                    <div class="icon-wrapper-blue mb-3">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">About Our Company</h5>
+                    <p class="card-text text-muted">Learn about our mission, team, and the passion behind every event we craft.</p>
+                    <a href="{% url 'about' %}" class="btn gradient-btn-blue mt-auto">
+                        Meet the Team
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card h-100 text-center border-0 feature-card-blue delay-3">
+                <div class="card-body d-flex flex-column align-items-center">
+                    <div class="icon-wrapper-blue mb-3">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Get In Touch</h5>
+                    <p class="card-text text-muted">Ready to plan your next event? Contact us for a free consultation today.</p>
+                    <a href="{% url 'contact' %}" class="btn gradient-btn-blue mt-auto">
+                        Contact Us Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card h-100 text-center border-0 feature-card-blue delay-4">
+                <div class="card-body d-flex flex-column align-items-center">
+                    <div class="icon-wrapper-blue mb-3">
+                        <i class="bi bi-images"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">View Our Gallery</h5>
+                    <p class="card-text text-muted">See high-quality photos and videos from our past successful events.</p>
+                    <a href="{% url 'gallery' %}" class="btn gradient-btn-blue mt-auto">
+                        Explore Our Work
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container feature-cards py-5">
+    <h2 class="text-center mb-5 display-4 fw-bold animated-heading-orange">
+        Discover Our World
+    </h2>
+
+    <div class="row g-4 justify-content-center">
+
+      
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card h-100 text-center border-0 feature-card-orange delay-1">
+                <div class="image-wrapper">
+                    <img src="{% static 'images/card3.avif' %}" 
+                        alt="Events" 
+                        class="card-img-top">
+                    <div class="overlay-orange"></div>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bolder text-theme-orange">Our Event Portfolio</h5>
+                    <p class="card-text text-muted">
+                        <strong>Browse our full range of services</strong> — from corporate launches to public festivals.
+                    </p>
+                    <a href="{% url 'events' %}" class="btn gradient-btn-orange mt-auto">
+                        Explore Our Events
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card h-100 text-center border-0 feature-card-orange delay-2">
+                <div class="image-wrapper">
+                    <img src="{% static 'images/card2.avif' %}" 
+                        alt="Team" 
+                        class="card-img-top">
+                    <div class="overlay-orange"></div>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bolder text-theme-orange">Our Story & Mission</h5>
+                    <p class="card-text text-muted">
+                        <strong>Meet our professionals</strong> — passionate planners who turn vision into reality.
+                    </p>
+                    <a href="{% url 'about' %}" class="btn gradient-btn-orange mt-auto">
+                        Learn About Us
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card h-100 text-center border-0 feature-card-orange delay-3">
+                <div class="image-wrapper">
+                    <img src="{% static 'images/card1.avif' %}" 
+                        alt="Contact" 
+                        class="card-img-top">
+                    <div class="overlay-orange"></div>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bolder text-theme-orange">Start Planning Today</h5>
+                    <p class="card-text text-muted">
+                        <strong>Contact us now.</strong> Schedule a free consultation to tailor your event and budget.
+                    </p>
+                    <a href="{% url 'contact' %}" class="btn gradient-btn-orange mt-auto">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 col-sm-12">
+            <div class="card h-100 text-center border-0 feature-card-orange delay-4">
+                <div class="image-wrapper">
+                    <img src="{% static 'images/7crsl.jpg' %}" 
+                        alt="Testimonials" 
+                        class="card-img-top">
+                    <div class="overlay-orange"></div>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bolder text-theme-orange">What Clients Say</h5>
+                    <p class="card-text text-muted">
+                        <strong>Read our client reviews</strong> — hear success stories and see why clients love our service.
+                    </p>
+                    <a href="{% url 'contact' %}" class="btn gradient-btn-orange mt-auto">
+                        Read Testimonials
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="text-center mb-5 display-4 fw-bold animated-heading-blue">
+        Our Event Categories
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-sm-6 col-lg-3">
+           <div class="card shadow-lg h-100 event-card delay-1">
+                <img src="{% static 'images/e8.jpg' %}" class="card-img-top event-img" alt="Wedding Event">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Wedding Events</h5>
+                    <p class="card-text text-muted">We arrange beautiful and memorable wedding ceremonies.</p>
+                    <a href="{% url 'booking' %}" class="btn btn-primary w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card shadow-lg h-100 event-card delay-2">
+                <img src="{% static 'images/birth.jpg' %}" class="card-img-top event-img" alt="Birthday Event">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Birthday Events</h5>
+                    <p class="card-text text-muted">Stylish, personalized birthday arrangements crafted to suit every age, style, and celebration.</p>
+                    <a href="{% url 'booking' %}" class="btn btn-primary w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card shadow-lg h-100 event-card delay-3">
+                <img src="{% static 'images/et2.jpg' %}" class="card-img-top event-img" alt="Corporate Event">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Corporate Events</h5>
+                    <p class="card-text text-muted">We manage small to large professional corporate events.</p>
+                    <a href="{% url 'booking' %}" class="btn btn-primary w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card shadow-lg h-100 event-card delay-4">
+                <img src="{% static 'images/fest.jpeg' %}" class="card-img-top event-img" alt="Concerts & Festivals">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Concerts & Festivals</h5>
+                    <p class="card-text text-muted"> From live concerts to cultural fests, our creative team designs unforgettable crowd experiences.</p>
+                    <a href="{% url 'booking' %}" class="btn btn-primary w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Global Animations */
+    @keyframes fadeUp {
+        0% { transform: translateY(40px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeInDown {
+        0% { transform: translateY(-20px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Animation Delays */
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+
+    /* --- THEME COLORS & HEADINGS --- */
+    body {
+    background: linear-gradient(to bottom, #ffffff, #eef4ff);
+}
+
+    /* Blue Theme */
+    .animated-heading-blue {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(90deg, #1839ceff, #1839ceff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: fadeInDown 1s ease;
+    }
+    .gradient-btn-blue {
+        background: linear-gradient(90deg, #007bff, #6610f2);
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+    }
+    .gradient-btn-blue:hover {
+        background: linear-gradient(90deg, #6610f2, #007bff);
+        transform: scale(1.05);
+    }
+
+    /* Orange Theme */
+    .text-theme-orange {
+        color: #ff4b2b; /* Primary Orange/Red from the gradient */
+    }
+    .animated-heading-orange {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(90deg,#ff8c00,#ff4b2b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: fadeInDown 1s ease;
+    }
+    .gradient-btn-orange {
+        background: linear-gradient(90deg,#ff8c00,#ff4b2b);
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+    }
+    .gradient-btn-orange:hover {
+        background: linear-gradient(90deg,#ff4b2b,#ff8c00);
+        transform: scale(1.05);
+    }
+    
+    /* Global Gradient Button (Used for Carousel) - Default to Orange for consistency */
+    .gradient-btn {
+        background: linear-gradient(90deg,#ff8c00,#ff4b2b);
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+    }
+    .gradient-btn:hover {
+        background: linear-gradient(90deg,#ff4b2b,#ff8c00);
+        transform: scale(1.05);
+    }
+
+
+    /* --- BLUE FEATURE CARDS (Our Services & Information) --- */
+    .feature-card-blue {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: all 0.4s ease;
+        opacity: 0;
+        animation: fadeUp 0.8s forwards;
+    }
+    .feature-card-blue:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .icon-wrapper-blue {
+        background: linear-gradient(135deg,#007bff,#6610f2);
+        color: #fff;
+        font-size: 2.5rem;
+        padding: 20px;
+        border-radius: 50%;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .feature-card-blue:hover .icon-wrapper-blue {
+        transform: rotate(10deg) scale(1.1);
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+
+    /* --- ORANGE FEATURE CARDS (Discover Our World) --- */
+    .feature-card-orange {
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+        transition: all 0.5s ease;
+        opacity: 0;
+        animation: fadeUp 0.8s forwards;
+    }
+    .feature-card-orange:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .feature-card-orange:hover img {
+        transform: scale(1.1);
+    }
+    .image-wrapper {
+        position: relative;
+        overflow: hidden;
+    }
+    .image-wrapper img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+    .overlay-orange {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0));
+        opacity: 0.5;
+    }
+    
+    /* --- EVENT CATEGORY CARDS --- */
+    .event-card {
+        border: 1px solid #007bff; /* Use primary blue for subtle border */
+        transition: all 0.3s ease;
+        opacity: 0;
+        animation: fadeUp 0.8s forwards;
+    }
+    .event-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(24, 57, 206, 0.2); /* Blue shadow on hover */
+    }
+    .event-img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    /* --- RESPONSIVE STYLES --- */
+    @media (min-width: 992px) {
+        .col-lg-3 {
+            flex: 0 0 auto;
+            width: 25%;
+        }
+    }
+    @media (max-width: 992px) {
+        .display-4 { font-size: 2.2rem; }
+    }
+    @media (max-width: 768px) {
+        .display-4 { font-size: 2rem; }
+        .card-body { padding: 1.2rem; }
+        .gradient-btn-blue, .gradient-btn-orange, .gradient-btn, .btn-primary { 
+            padding: 8px 18px; 
+            font-size: 0.9rem; 
+        }
+        .icon-wrapper-blue { font-size: 2rem; padding: 16px; }
+        .image-wrapper img { height: 200px; }
+    }
+    @media (max-width: 576px) {
+        .display-4 { font-size: 1.5rem; }
+        .card-title { font-size: 1.1rem; }
+        .card-text { font-size: 0.9rem; }
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,243 @@
+{%load static%}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Django Navbar</title>
+
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="{% static 'css/style1.css' %}">
+
+<!-- Bootstrap 5.3.2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Roboto:wght@100..900&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+/* Navbar fade-in on load */
+#mainNav {
+    transition: all 0.5s ease;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: navbarFade 1s forwards;
+}
+
+@keyframes navbarFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navbar link hover effect */
+.navbar-nav .nav-link {
+    position: relative;
+    transition: color 0.3s;
+}
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background-color: #ff4b2b;
+    transition: width 0.3s;
+}
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+/* ===== CUSTOM GOLD FOOTER ===== */
+.gold-footer {
+    background: linear-gradient(
+                135deg,
+                rgba(255, 230, 170, 0.9),
+                rgba(255, 215, 140, 0.9)
+              );
+    background-size: cover;
+    background-attachment: fixed;
+    color: #3b2e0c;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    border-top: 2px solid rgba(255, 180, 50, 0.8);
+}
+
+/* Headings */
+.footer-title {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.8rem;
+    color: #b33a00;
+}
+
+/* Links */
+.footer-links a {
+    text-decoration: none;
+    color: #4a2a00;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ff4b2b;
+    padding-left: 4px;
+}
+
+/* Contact text */
+.footer-contact li {
+    color: #3b2e0c;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.footer-contact i {
+    color: #ff4b2b;
+    width: 20px;
+}
+
+/* Social icons */
+.footer-social a {
+    font-size: 1.5rem;
+    margin-right: 12px;
+    color: #8a4600;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    color: #ff4b2b;
+    transform: translateY(-3px);
+}
+
+/* Footer bottom */
+.footer-bottom {
+    border-color: rgba(120, 70, 10, 0.4) !important;
+    color: #4a2a00;
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav id="mainNav" class="navbar navbar-expand-lg navbar-dark bg-warning fixed-top shadow-sm py-2" data-aos="fade-down" data-aos-duration="1000">
+    <div class="container-fluid">
+
+
+    <!-- Brand -->
+    <a class="navbar-brand text-dark fw-bold" href="{% url 'index' %}">
+        Festivo
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars text-dark fs-3"></i>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="{% url 'index' %}">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="{% url 'about' %}">About</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="{% url 'events' %}">Events</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="{% url 'booking' %}">Booking</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="{% url 'contact' %}">Contact</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="{% url 'gallery' %}">Gallery</a>
+            </li>
+
+        </ul>
+    </div>
+
+</div>
+
+
+</nav>
+
+<!-- PAGE CONTENT -->
+
+{% block content %}
+{% endblock %}
+
+<footer class="gold-footer pt-5 pb-3 mt-5" data-aos="fade-up" data-aos-duration="1200">
+    <div class="container">
+        <div class="row">
+
+            <!-- Quick Links -->
+            <div class="col-md-4 mb-4">
+                <h5 class="footer-title">Quick Links</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'events' %}">Events</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    <li><a href="{% url 'gallery' %}">Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-md-4 mb-4">
+                <h5 class="footer-title">Contact</h5>
+                <ul class="list-unstyled footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Main St, City, Country</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> festivoevents@gmail.com</li>
+                </ul>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="col-md-4 mb-4">
+                <h5 class="footer-title">Follow Us</h5>
+                <div class="footer-social">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center pt-3 border-top footer-bottom">
+            <p class="mb-0">&copy; {% now "Y" %} Festivo. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- JS SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+    AOS.init({
+        once: true
+    });
+</script>
+
+</body>
+</html>
